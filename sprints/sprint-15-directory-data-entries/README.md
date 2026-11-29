@@ -119,6 +119,7 @@ Per Feature, the sprint is successful when:
 | F-047 | Add community event to `data/events.json`: "Akuna Vista Garba Night" (17 Oct 2026, Akuna Vista Pocket Park), sourced from a flyer supplied by the project owner (Akuna Vista Cultural Association), including sponsorship-enquiry contacts and the supplied flyer image | Low | Completed |
 | F-048 | Add new business "MJ eTech Solutions" (CCTV, security alarms, video intercom, smart locks, access control installer based in Marsden Park) to the existing Security & Home Automation category, sourced from an unsolicited business inquiry email | Low | Completed |
 | F-049 | Add new category "Snake Catchers" (`snake-catchers`, displayOrder 34) with a short "Found a snake?" safety note in its description, and two unverified snake catcher businesses (Snake Catchers NSW, Harley Snake Catcher), supplied by the project owner | Low | Completed |
+| F-050 | Community noticeboard: refresh the Aerodrome Drive link road announcement and add one for the planned Nirimba Fields sporting facility at Reserve 980, from Blacktown City Council project pages | Low | Completed |
 
 Status Values
 
@@ -4160,3 +4161,57 @@ So that I know who to call and what not to do.
 - [x] `npm run validate:data` passes (verified 2026-10-26).
 - [x] `/category/snake-catchers` renders with both businesses and the safety note (verified 2026-10-26 via dev server + curl).
 - [x] `npm run typecheck`, `lint`, `test` pass (owner-run per Verification Handoff, confirmed 2026-10-26).
+
+## Story 50 (F-050)
+
+As a resident
+
+I want the Community noticeboard to show the latest council project news
+
+So that I know what is planned near Akuna Vista.
+
+### Source data (Blacktown City Council, supplied by project owner 2026-11-29)
+
+- Link road page (last updated 13 October 2026). Replaces the content of the existing announcement
+  (added in F-009), keeping its id, so the road is not listed twice.
+- Nirimba Fields district park page (last updated 14 October 2026). New announcement. The page
+  names no funding source and no consultation period, so neither is mentioned.
+
+### Assumptions (to confirm)
+
+- `publishedAt` is 2026-11-29 on both, so they sort to the top.
+- Both `priority: "normal"`, `featured: false`, no `expiresAt`.
+
+### Change - `data/announcements.json` (first record updated in place, second added)
+
+```json
+[
+  {
+    "id": "6e83e834-efa9-477b-95d3-e5ed9d9ec97f",
+    "title": "Aerodrome Drive link road now in detailed design",
+    "message": "The new 2.3km, four-lane road from Aerodrome Drive at Triton Parade to Quakers Hill Parkway is now in detailed design. Plans include a shared walking and cycling path and an upgraded Quakers Hill Parkway intersection with traffic signals. Most of the required land has been acquired. Construction is anticipated from mid-2027 to 2029, subject to final design, land acquisition and funding.",
+    "publishedAt": "2026-11-29T00:00:00Z",
+    "priority": "normal",
+    "featured": false,
+    "sourceUrl": "https://www.blacktown.nsw.gov.au/Works-and-projects/Aerodrome-Drive-to-Quakers-Hill-Parkway-link-road"
+  },
+  {
+    "id": "44fdb94a-ea58-4e41-a0a1-0918ea02aa4b",
+    "title": "$38M sporting facility planned for Nirimba Fields",
+    "message": "Blacktown City Council is planning a regional sporting facility at Reserve 980, Nirimba Fields, with 23 outdoor netball courts, a synthetic hockey pitch, an amenities building with community spaces, shared pedestrian and cycle paths and landscaped open space. Construction is scheduled to start in 2027, with completion by May 2029, subject to project progress and weather.",
+    "publishedAt": "2026-11-29T00:00:00Z",
+    "priority": "normal",
+    "featured": false,
+    "sourceUrl": "https://www.blacktown.nsw.gov.au/Works-and-projects/Nirimba-Fields-%E2%80%93-new-district-park-planned"
+  }
+]
+```
+
+### Acceptance Criteria
+
+- [x] The link road record (same id) matches the JSON above; no duplicate road announcement exists.
+- [x] The sporting facility record is added matching the JSON above.
+- [x] No other announcements change.
+- [x] `npm run validate:data` passes.
+- [x] The homepage noticeboard shows both at the top, each with a working "Read more" link. Verified 2026-11-29 via dev server + curl (both links return 200).
+- [x] `npm run typecheck`, `lint`, `test` pass (run by Claude 2026-11-29: 219/219 tests passed).

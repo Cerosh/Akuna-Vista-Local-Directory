@@ -35,11 +35,12 @@
   },
   {
     "id": "6e83e834-efa9-477b-95d3-e5ed9d9ec97f",
-    "title": "Aerodrome Drive to Quakers Hill Parkway link road planned",
-    "message": "Blacktown City Council is planning a new 2.3km, four-lane link road between Aerodrome Drive at Triton Parade and Quakers Hill Parkway in Nirimba Fields, including a shared user path and an upgraded Quakers Hill Parkway intersection. Currently in the design phase, with construction anticipated mid-2027 to 2029, funded by the NSW Government's Special Infrastructure Contributions program.",
-    "publishedAt": "2026-07-16T09:00:00Z",
+    "title": "Aerodrome Drive link road now in detailed design",
+    "message": "The new 2.3km, four-lane road from Aerodrome Drive at Triton Parade to Quakers Hill Parkway is now in detailed design. Plans include a shared walking and cycling path and an upgraded Quakers Hill Parkway intersection with traffic signals. Most of the required land has been acquired. Construction is anticipated from mid-2027 to 2029, subject to final design, land acquisition and funding.",
+    "publishedAt": "2026-11-29T00:00:00Z",
     "priority": "normal",
-    "featured": false
+    "featured": false,
+    "sourceUrl": "https://www.blacktown.nsw.gov.au/Works-and-projects/Aerodrome-Drive-to-Quakers-Hill-Parkway-link-road"
   },
   {
     "id": "1eae5d0f-8284-467d-88b6-e61e473b23e1",
@@ -49,5 +50,14 @@
     "priority": "normal",
     "featured": false,
     "sourceUrl": "https://www.schoolinfrastructure.nsw.gov.au/projects/n/nirimba_fields_new_primary_school.html"
+  },
+  {
+    "id": "44fdb94a-ea58-4e41-a0a1-0918ea02aa4b",
+    "title": "$38M sporting facility planned for Nirimba Fields",
+    "message": "Blacktown City Council is planning a regional sporting facility at Reserve 980, Nirimba Fields, with 23 outdoor netball courts, a synthetic hockey pitch, an amenities building with community spaces, shared pedestrian and cycle paths and landscaped open space. Construction is scheduled to start in 2027, with completion by May 2029, subject to project progress and weather.",
+    "publishedAt": "2026-11-29T00:00:00Z",
+    "priority": "normal",
+    "featured": false,
+    "sourceUrl": "https://www.blacktown.nsw.gov.au/Works-and-projects/Nirimba-Fields-%E2%80%93-new-district-park-planned"
   }
 ]
