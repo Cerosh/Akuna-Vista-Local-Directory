@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { cn } from "@/lib/utils";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
+import { ChristmasBanner } from "@/components/layout/ChristmasTheme";
 import { settingsRepository } from "@/lib/repositories/settingsRepository";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -52,6 +53,7 @@ export default async function RootLayout({
           Skip to content
         </a>
         <Navigation siteName={settings.siteName} logo={settings.logo ?? "/images/logo-full.png"} />
+        <ChristmasBanner />
         {/* tabIndex={-1}: without it the skip link only scrolls here, it
             never moves keyboard focus — found via Sprint 07's keyboard-nav
             Playwright coverage (tests/e2e/accessibility.spec.ts). */}

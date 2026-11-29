@@ -113,6 +113,7 @@ Per Feature, the sprint is successful when:
 | F-033 | Add a new `/history` page telling the site's own founding story (1816 Pye family farmland → 1870s Schofields railway → 1941 RAAF airfield → 1945 Royal Navy Fleet Air Arm → 1946 RAAF Schofields → 1951/53 RAN/HMAS Nirimba → 1994 decommissioning → Akuna Vista today), reachable from primary nav + footer, with the About page's "Origin" fact linking through to it instead of duplicating the story | Medium | Completed |
 | F-034 | Add `https://ceroshjacob.com` as a second contact channel, shown right after the contact email on both the `/contact` page and the Footer's Contact column | Low | Completed |
 | F-035 | Skip the homepage "clicking a promotion" e2e test when there are no active promotions (all 5 expired by 2026-10-30), so an empty promotions list doesn't block deploys | High | Completed |
+| F-036 | Subtle Christmas theme, shown automatically 1–25 December (Sydney time) | High | Completed |
 
 Status Values
 
@@ -2198,3 +2199,37 @@ by the project owner the same day.
 
 Verified 2026-11-29 in Chromium: skipped with the real data; passed with end dates temporarily moved
 to 2099 (data restored afterwards). Full Chromium suite: 100 passed, 1 skipped.
+
+## Story 36 (F-036)
+
+As a resident
+
+I want the site to feel festive in the lead-up to Christmas
+
+So that it feels like a neighbourhood site.
+
+Requested by the project owner 2026-11-29; subtle look approved the same day. Spec confirmed
+2026-11-29.
+
+### Acceptance Criteria
+
+- [x] Active from 00:00 on 1 December to 23:59 on 25 December, Australia/Sydney time, whatever the
+      visitor's own timezone; off at all other times. Applies every year.
+- [x] Switches on and off without a redeploy.
+- [x] On every page: a slim banner reading "Merry Christmas from Akuna Vista 🎄" and a thin
+      red, green and gold accent line under the header, with a few small static decorations
+      in the banner.
+- [x] No falling snow, animation or sound; layout, content and existing colours stay as they are.
+- [x] Readable on desktop and on a phone (corrected 2026-11-29: the site has no dark mode); decorations are hidden from screen readers
+      and the banner text meets contrast requirements.
+- [x] Date boundaries are covered by unit tests; the look is verified in a browser.
+
+Verified 2026-11-29: 6 date-boundary unit tests (225/225 pass); full Chromium e2e suite with the
+theme forced on and with the real date (100 passed, 1 skipped each); simulated-clock check of a
+production build on `/` and `/about` (banner on only in season, no horizontal scroll, no
+serious/critical axe violations), screenshots at 1280px and 375px. "Without a redeploy" is covered
+by the browser-side date check, rechecked every minute.
+
+Pre-existing issue seen, not part of F-036: React hydration error #418 when the browser timezone is
+America/New_York, also present on the live site before this change.
+

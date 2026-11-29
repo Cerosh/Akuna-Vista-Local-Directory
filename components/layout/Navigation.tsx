@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, Search, X } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { Container } from "@/components/common/Container";
+import { ChristmasAccent } from "@/components/layout/ChristmasTheme";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -102,6 +103,7 @@ export function Navigation({ siteName, logo }: NavigationProps) {
           </nav>
         </Container>
       </div>
+      <ChristmasAccent />
     </header>
   );
 }
