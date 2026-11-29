@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { HomePage } from "../pages/HomePage";
+import promotions from "../../data/promotions.json";
+import { isPast } from "../../lib/utils/dateStatus";
 
 test.describe("Homepage", () => {
   test("loads with all sections, navigation and footer, no console errors", async ({ page }) => {
@@ -156,6 +158,12 @@ test.describe("Homepage", () => {
   });
 
   test("clicking a promotion opens the correct business page", async ({ page }) => {
+    // Having no active promotions is a normal state, not a failure (Sprint 16 F-035).
+    test.skip(
+      promotions.every((promotion) => isPast(promotion.endDate)),
+      "No active promotions in data/promotions.json",
+    );
+
     const home = new HomePage(page);
     await home.goto();
 

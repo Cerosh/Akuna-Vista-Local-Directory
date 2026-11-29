@@ -112,6 +112,7 @@ Per Feature, the sprint is successful when:
 | F-032 | Add a "Streets we cover" section to the About page listing all 47 Akuna Vista streets, grouped into four zones (North, Central, South, Future/Development Plan) with colour-coded badges, per the project owner's street list and confirmed table-order-to-zone mapping | Medium | Completed |
 | F-033 | Add a new `/history` page telling the site's own founding story (1816 Pye family farmland → 1870s Schofields railway → 1941 RAAF airfield → 1945 Royal Navy Fleet Air Arm → 1946 RAAF Schofields → 1951/53 RAN/HMAS Nirimba → 1994 decommissioning → Akuna Vista today), reachable from primary nav + footer, with the About page's "Origin" fact linking through to it instead of duplicating the story | Medium | Completed |
 | F-034 | Add `https://ceroshjacob.com` as a second contact channel, shown right after the contact email on both the `/contact` page and the Footer's Contact column | Low | Completed |
+| F-035 | Skip the homepage "clicking a promotion" e2e test when there are no active promotions (all 5 expired by 2026-10-30), so an empty promotions list doesn't block deploys | High | Completed |
 
 Status Values
 
@@ -2174,3 +2175,26 @@ to check 8+ scattered files. Pick any item up: confirm the Acceptance Criteria (
 Development Step 2), implement, then verify and check off. Note that with F-006 now live, picking
 up any of these will itself be checked by the new guardrails (e.g. touching
 `sprints/sprint-16-backlog/` in the same commit that implements one of them).
+
+## Story 35 (F-035)
+
+As the project owner
+
+I want an expired promotions list not to fail the e2e suite
+
+So that unrelated updates can still be deployed.
+
+Found 2026-11-29: `tests/e2e/homepage.spec.ts`'s "clicking a promotion opens the correct business
+page" fails because every record in `data/promotions.json` has a past `endDate`. Confirmed
+by the project owner the same day.
+
+### Acceptance Criteria
+
+- [x] The test is skipped, with a stated reason, when no promotion in `data/promotions.json` is
+      active (same `isPast(endDate)` rule as `promotionRepository.getActivePromotions()`).
+- [x] The test still runs unchanged when at least one promotion is active.
+- [x] No promotion data or application code changes.
+
+
+Verified 2026-11-29 in Chromium: skipped with the real data; passed with end dates temporarily moved
+to 2099 (data restored afterwards). Full Chromium suite: 100 passed, 1 skipped.
